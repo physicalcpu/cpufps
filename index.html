@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CPU瓶颈帧数分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">CPU瓶颈帧数分析</span>
+      <span class="brand-sub">游戏帧数 · 喂卡比 · 升级建议</span>
+    </div>
+    <div class="source">
+      <p id="sourceNote"></p>
+      <p id="priceNote"></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="picker panel">
+      <div class="picker-grid">
+        <div class="field field-hw field-cpu">
+          <div class="hw-meta">
+            <span class="field-label" id="cpuFieldLabel">处理器 CPU</span>
+            <div class="chips" id="cpuBrandChips">
+              <button type="button" data-brand="all" class="chip active">全部</button>
+              <button type="button" data-brand="AMD" class="chip">AMD</button>
+              <button type="button" data-brand="Intel" class="chip">Intel</button>
+            </div>
+          </div>
+          <span class="price-caption">价格 <em>可自行填入</em></span>
+          <select id="cpuSelect" aria-labelledby="cpuFieldLabel"></select>
+          <label class="price-field">
+            <span class="price-prefix">¥</span>
+            <input type="number" id="cpuPrice" min="0" step="1" inputmode="numeric" placeholder="中允价" aria-label="CPU 价格" />
+          </label>
+        </div>
+        <div class="field field-hw field-gpu">
+          <div class="hw-meta">
+            <span class="field-label" id="gpuFieldLabel">显卡 GPU</span>
+            <div class="chips" id="gpuBrandChips">
+              <button type="button" data-brand="all" class="chip active">全部</button>
+              <button type="button" data-brand="NVIDIA" class="chip">NVIDIA</button>
+              <button type="button" data-brand="AMD" class="chip">AMD</button>
+              <button type="button" data-brand="Intel" class="chip">Intel</button>
+            </div>
+          </div>
+          <span class="price-caption">价格 <em>可自行填入</em></span>
+          <select id="gpuSelect" aria-labelledby="gpuFieldLabel"></select>
+          <label class="price-field">
+            <span class="price-prefix">¥</span>
+            <input type="number" id="gpuPrice" min="0" step="1" inputmode="numeric" placeholder="中允价" aria-label="GPU 价格" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary panel" id="summary">
+      <div class="summary-head">
+        <h1 id="comboTitle">选择 CPU 与 GPU</h1>
+        <p id="comboMeta" class="muted">选定后显示各游戏帧数、喂卡比与升级建议</p>
+      </div>
+      <div class="eval-controls" id="evalControls">
+        <div class="field field-inline">
+          <span class="field-label" id="resFieldLabel">分辨率</span>
+          <select id="resSelect" aria-labelledby="resFieldLabel"></select>
+        </div>
+        <div class="field field-inline">
+          <span class="field-label" id="qualityFieldLabel">画质</span>
+          <select id="qualitySelect" aria-labelledby="qualityFieldLabel"></select>
+        </div>
+        <div class="game-pick field field-inline" id="gamePick" hidden>
+          <span class="field-label" id="gameFieldLabel">评估游戏</span>
+          <select id="gameSelect" aria-labelledby="gameFieldLabel"></select>
+        </div>
+      </div>
+      <div class="balance" id="balance" hidden>
+        <div class="balance-bar">
+          <div class="balance-cpu" id="balCpu"></div>
+          <div class="balance-gpu" id="balGpu"></div>
+        </div>
+        <div class="balance-labels">
+          <span id="balCpuLabel">CPU</span>
+          <span id="balGpuLabel">GPU</span>
+        </div>
+      </div>
+      <div class="metrics" id="metrics" hidden>
+        <article class="metric">
+          <span class="metric-label">预估平均帧</span>
+          <strong class="metric-value" id="mAvg">—</strong>
+          <span class="metric-unit" id="mAvgUnit">FPS</span>
+        </article>
+        <article class="metric">
+          <span class="metric-label">1% Low</span>
+          <strong class="metric-value" id="mLow">—</strong>
+          <span class="metric-unit">FPS</span>
+        </article>
+        <article class="metric metric-feed">
+          <span class="metric-label">喂卡比</span>
+          <div class="feed-row">
+            <strong class="metric-value" id="mFeed">—</strong>
+            <span class="feed-formula" id="mFeedFormula">= 显卡价 ÷ CPU价</span>
+          </div>
+          <span class="metric-unit" id="mFeedHint">显卡价 / CPU 价</span>
+        </article>
+        <article class="metric">
+          <span class="metric-label">瓶颈判断</span>
+          <strong class="metric-value metric-text" id="mBottle">—</strong>
+          <span class="metric-unit" id="mBottleHint"></span>
+        </article>
+      </div>
+      <div class="upgrade-block" id="upgradeSection" hidden>
+        <div class="section-head">
+          <h2>升级建议</h2>
+          <p class="muted" id="upgradeLead"></p>
+        </div>
+        <div class="upgrade-grid" id="upgradeGrid"></div>
+      </div>
+    </section>
+
+    <section class="games panel" id="gamesSection" hidden>
+      <div class="section-head">
+        <h2>各游戏预估帧数</h2>
+        <p class="muted">CS2 极限帧 × 游戏系数；取 CPU/GPU 较小值</p>
+      </div>
+      <div class="game-table-wrap">
+        <table class="game-table">
+          <thead>
+            <tr>
+              <th>游戏</th>
+              <th>策略</th>
+              <th>平均帧</th>
+              <th>1% Low</th>
+              <th>相对强度</th>
+            </tr>
+          </thead>
+          <tbody id="gameRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p id="disclaimer"></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

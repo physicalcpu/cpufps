@@ -1,0 +1,1364 @@
+{
+  "meta": {
+    "source": "bilibili 瓶颈帧数分析师",
+    "title": "CPU / GPU 帧数与喂卡比",
+    "note": "基准为 1080p 低画质极限帧。",
+    "priceNote": "价格为电商平台参考价，随行情波动，可自行修改。",
+    "disclaimer": "仅供参考，勿作商业用途。帧数受驱动/散热/设置影响；价格为中允参考，非实时最低价。"
+  },
+  "presets": {
+    "resolutions": [
+      {
+        "id": "1080p",
+        "label": "1080p",
+        "gpuMult": 1.0,
+        "cpuMult": 1.0
+      },
+      {
+        "id": "1440p",
+        "label": "1440p/2K",
+        "gpuMult": 0.68,
+        "cpuMult": 1.0
+      },
+      {
+        "id": "4k",
+        "label": "4K",
+        "gpuMult": 0.38,
+        "cpuMult": 1.0
+      }
+    ],
+    "qualities": [
+      {
+        "id": "low",
+        "label": "低",
+        "gpuMult": 1.0,
+        "cpuMult": 1.0
+      },
+      {
+        "id": "medium",
+        "label": "中",
+        "gpuMult": 0.86,
+        "cpuMult": 1.0
+      },
+      {
+        "id": "high",
+        "label": "高",
+        "gpuMult": 0.72,
+        "cpuMult": 1.0
+      },
+      {
+        "id": "ultra",
+        "label": "极致",
+        "gpuMult": 0.58,
+        "cpuMult": 1.0
+      }
+    ],
+    "defaults": {
+      "resolution": "1080p",
+      "quality": "low"
+    }
+  },
+  "cpus": [
+    {
+      "id": "9850X3D",
+      "name": "AMD Ryzen 7 9850X3D",
+      "key": "9850X3D",
+      "brand": "AMD",
+      "price": 3919,
+      "avgFps": 763.0,
+      "lowFps": 457.8,
+      "stability": 0.6,
+      "feedRatioIdeal": 4.79,
+      "tierGpus": [
+        "RTX5080"
+      ],
+      "display": "AMD Ryzen 7 9850X3D"
+    },
+    {
+      "id": "9950X3D",
+      "name": "AMD Ryzen 9 9950X3D",
+      "key": "9950X3D",
+      "brand": "AMD",
+      "price": 4499,
+      "avgFps": 734.0,
+      "lowFps": 440.4,
+      "stability": 0.6,
+      "feedRatioIdeal": 4.18,
+      "tierGpus": [
+        "RTX5090D"
+      ],
+      "display": "AMD Ryzen 9 9950X3D"
+    },
+    {
+      "id": "9900X3D",
+      "name": "AMD Ryzen 9 9900X3D",
+      "key": "9900X3D",
+      "brand": "AMD",
+      "price": 2979,
+      "avgFps": 729.0,
+      "lowFps": 437.4,
+      "stability": 0.6,
+      "feedRatioIdeal": 6.31,
+      "tierGpus": [
+        "RTX4090"
+      ],
+      "display": "AMD Ryzen 9 9900X3D"
+    },
+    {
+      "id": "9800X3D",
+      "name": "AMD Ryzen 7 9800X3D",
+      "key": "9800X3D",
+      "brand": "AMD",
+      "price": 2969,
+      "avgFps": 652.0,
+      "lowFps": 391.2,
+      "stability": 0.6,
+      "feedRatioIdeal": 6.33,
+      "tierGpus": [
+        "RTX4080S"
+      ],
+      "display": "AMD Ryzen 7 9800X3D"
+    },
+    {
+      "id": "9600X3D",
+      "name": "AMD Ryzen 5 9600X3D",
+      "key": "9600X3D",
+      "brand": "AMD",
+      "price": null,
+      "avgFps": 626.0,
+      "lowFps": 375.6,
+      "stability": 0.6,
+      "feedRatioIdeal": null,
+      "tierGpus": [],
+      "display": "AMD Ryzen 5 9600X3D"
+    },
+    {
+      "id": "9950X",
+      "name": "AMD Ryzen 9 9950X",
+      "key": "9950X",
+      "brand": "AMD",
+      "price": 2949,
+      "avgFps": 524.0,
+      "lowFps": 262.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.3,
+      "tierGpus": [
+        "RTX5070Ti",
+        "RTX4080",
+        "RX7900XTX"
+      ],
+      "display": "AMD Ryzen 9 9950X"
+    },
+    {
+      "id": "9900X",
+      "name": "AMD Ryzen 9 9900X",
+      "key": "9900X",
+      "brand": "AMD",
+      "price": 2580,
+      "avgFps": 510.0,
+      "lowFps": 255.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.4,
+      "tierGpus": [
+        "RTX3090Ti",
+        "RX9070XT"
+      ],
+      "display": "AMD Ryzen 9 9900X"
+    },
+    {
+      "id": "14900KF",
+      "name": "Intel Core i9-14900KF",
+      "key": "14900KF",
+      "brand": "Intel",
+      "price": 2849,
+      "avgFps": 508.0,
+      "lowFps": 254.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.75,
+      "tierGpus": [
+        "RTX4070TiS"
+      ],
+      "display": "Intel Core i9-14900KF"
+    },
+    {
+      "id": "9700X",
+      "name": "AMD Ryzen 7 9700X",
+      "key": "9700X",
+      "brand": "AMD",
+      "price": 1669,
+      "avgFps": 505.0,
+      "lowFps": 253.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 3.0,
+      "tierGpus": [
+        "RTX4070Ti",
+        "RX7900XT"
+      ],
+      "display": "AMD Ryzen 7 9700X"
+    },
+    {
+      "id": "7800X3D",
+      "name": "AMD Ryzen 7 7800X3D",
+      "key": "7800X3D",
+      "brand": "AMD",
+      "price": 2099,
+      "avgFps": 504.0,
+      "lowFps": 302.0,
+      "stability": 0.6,
+      "feedRatioIdeal": 2.38,
+      "tierGpus": [
+        "RTX5070",
+        "RX9070"
+      ],
+      "display": "AMD Ryzen 7 7800X3D"
+    },
+    {
+      "id": "9600X",
+      "name": "AMD Ryzen 5 9600X",
+      "key": "9600X",
+      "brand": "AMD",
+      "price": 1178,
+      "avgFps": 497.0,
+      "lowFps": 249.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 4.22,
+      "tierGpus": [
+        "RTX3090"
+      ],
+      "display": "AMD Ryzen 5 9600X"
+    },
+    {
+      "id": "13900KF",
+      "name": "Intel Core i9-13900KF",
+      "key": "13900KF",
+      "brand": "Intel",
+      "price": 2599,
+      "avgFps": 495.0,
+      "lowFps": 248.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.5,
+      "tierGpus": [
+        "RTX3080Ti"
+      ],
+      "display": "Intel Core i9-13900KF"
+    },
+    {
+      "id": "285K",
+      "name": "Intel Core Ultra 9 285K",
+      "key": "285K",
+      "brand": "Intel",
+      "price": 4069,
+      "avgFps": 490.0,
+      "lowFps": 245.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 0.96,
+      "tierGpus": [
+        "RTX4070S"
+      ],
+      "display": "Intel Core Ultra 9 285K"
+    },
+    {
+      "id": "14700KF",
+      "name": "Intel Core i7-14700KF",
+      "key": "14700KF",
+      "brand": "Intel",
+      "price": 2119,
+      "avgFps": 489.0,
+      "lowFps": 245.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.84,
+      "tierGpus": [
+        "RTX3080",
+        "RX9070GRE",
+        "RX6950XT",
+        "RX7900GRE"
+      ],
+      "display": "Intel Core i7-14700KF"
+    },
+    {
+      "id": "7600X3D",
+      "name": "AMD Ryzen 5 7600X3D",
+      "key": "7600X3D",
+      "brand": "AMD",
+      "price": 1750,
+      "avgFps": 482.0,
+      "lowFps": 245.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.23,
+      "tierGpus": [
+        "RTX4070",
+        "RX6900XT",
+        "RX7800XT"
+      ],
+      "display": "AMD Ryzen 5 7600X3D"
+    },
+    {
+      "id": "9500F",
+      "name": "AMD Ryzen 5 9500F",
+      "key": "9500F",
+      "brand": "AMD",
+      "price": 1074,
+      "avgFps": 475.0,
+      "lowFps": 238.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 3.63,
+      "tierGpus": [],
+      "display": "AMD Ryzen 5 9500F"
+    },
+    {
+      "id": "265K/F",
+      "name": "Intel Core Ultra 7 265K / 265KF",
+      "key": "265K/F",
+      "brand": "Intel",
+      "price": 1815,
+      "avgFps": 473.0,
+      "lowFps": 237.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.15,
+      "tierGpus": [],
+      "display": "Intel Core Ultra 7 265K / 265KF"
+    },
+    {
+      "id": "13700KF",
+      "name": "Intel Core i7-13700KF",
+      "key": "13700KF",
+      "brand": "Intel",
+      "price": 2009,
+      "avgFps": 449.0,
+      "lowFps": 225.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.94,
+      "tierGpus": [
+        "RX6800XT"
+      ],
+      "display": "Intel Core i7-13700KF"
+    },
+    {
+      "id": "14600KF",
+      "name": "Intel Core i5-14600KF",
+      "key": "14600KF",
+      "brand": "Intel",
+      "price": 1470,
+      "avgFps": 424.0,
+      "lowFps": 212.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.65,
+      "tierGpus": [
+        "RTX5060Ti(16G)"
+      ],
+      "display": "Intel Core i5-14600KF"
+    },
+    {
+      "id": "7700/X",
+      "name": "AMD Ryzen 7 7700 / 7700X",
+      "key": "7700/X",
+      "brand": "AMD",
+      "price": 1599,
+      "avgFps": 408.0,
+      "lowFps": 204.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.0,
+      "tierGpus": [
+        "RTX3070Ti",
+        "RX9060XT(16G)",
+        "RX6800"
+      ],
+      "display": "AMD Ryzen 7 7700 / 7700X"
+    },
+    {
+      "id": "7600X",
+      "name": "AMD Ryzen 5 7600X",
+      "key": "7600X",
+      "brand": "AMD",
+      "price": 1154,
+      "avgFps": 401.0,
+      "lowFps": 201.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.77,
+      "tierGpus": [
+        "RTX5060Ti(8G)"
+      ],
+      "display": "AMD Ryzen 5 7600X"
+    },
+    {
+      "id": "5800X3D",
+      "name": "AMD Ryzen 7 5800X3D",
+      "key": "5800X3D",
+      "brand": "AMD",
+      "price": 2350,
+      "avgFps": 379.0,
+      "lowFps": 227.0,
+      "stability": 0.6,
+      "feedRatioIdeal": 1.08,
+      "tierGpus": [
+        "RTX3070",
+        "RX7700XT"
+      ],
+      "display": "AMD Ryzen 7 5800X3D"
+    },
+    {
+      "id": "5600X3D",
+      "name": "AMD Ryzen 5 5600X3D",
+      "key": "5600X3D",
+      "brand": "AMD",
+      "price": 1599,
+      "avgFps": 377.0,
+      "lowFps": 226.0,
+      "stability": 0.6,
+      "feedRatioIdeal": 1.59,
+      "tierGpus": [
+        "RTX5060",
+        "RTX4060Ti"
+      ],
+      "display": "AMD Ryzen 5 5600X3D"
+    },
+    {
+      "id": "13600KF",
+      "name": "Intel Core i5-13600KF",
+      "key": "13600KF",
+      "brand": "Intel",
+      "price": 1152,
+      "avgFps": 369.0,
+      "lowFps": 185.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.72,
+      "tierGpus": [
+        "RTX2080Ti",
+        "RX9060XT(8G)"
+      ],
+      "display": "Intel Core i5-13600KF"
+    },
+    {
+      "id": "7500F",
+      "name": "AMD Ryzen 5 7500F",
+      "key": "7500F",
+      "brand": "AMD",
+      "price": 799,
+      "avgFps": 361.0,
+      "lowFps": 181.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.47,
+      "tierGpus": [],
+      "display": "AMD Ryzen 5 7500F"
+    },
+    {
+      "id": "7400F",
+      "name": "AMD Ryzen 5 7400F",
+      "key": "7400F",
+      "brand": "AMD",
+      "price": 750,
+      "avgFps": 347.0,
+      "lowFps": 174.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.63,
+      "tierGpus": [
+        "RTX3060Ti"
+      ],
+      "display": "AMD Ryzen 5 7400F"
+    },
+    {
+      "id": "14400F",
+      "name": "Intel Core i5-14400F",
+      "key": "14400F",
+      "brand": "Intel",
+      "price": 965,
+      "avgFps": 345.0,
+      "lowFps": 173.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.04,
+      "tierGpus": [
+        "RTX2080S",
+        "RX6750XT"
+      ],
+      "display": "Intel Core i5-14400F"
+    },
+    {
+      "id": "12700KF",
+      "name": "Intel Core i7-12700KF",
+      "key": "12700KF",
+      "brand": "Intel",
+      "price": 1565,
+      "avgFps": 345.0,
+      "lowFps": 173.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.26,
+      "tierGpus": [
+        "RTX4060",
+        "RTX2080",
+        "RX6750GRE(12G)"
+      ],
+      "display": "Intel Core i7-12700KF"
+    },
+    {
+      "id": "5700X3D",
+      "name": "AMD Ryzen 7 5700X3D",
+      "key": "5700X3D",
+      "brand": "AMD",
+      "price": 1750,
+      "avgFps": 342.0,
+      "lowFps": 205.0,
+      "stability": 0.6,
+      "feedRatioIdeal": 1.13,
+      "tierGpus": [
+        "TITANXp",
+        "RX6700XT"
+      ],
+      "display": "AMD Ryzen 7 5700X3D"
+    },
+    {
+      "id": "13400F",
+      "name": "Intel Core i5-13400F",
+      "key": "13400F",
+      "brand": "Intel",
+      "price": 884,
+      "avgFps": 311.0,
+      "lowFps": 156.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.23,
+      "tierGpus": [
+        "RTX5050",
+        "RX7650GRE"
+      ],
+      "display": "Intel Core i5-13400F"
+    },
+    {
+      "id": "12600KF",
+      "name": "Intel Core i5-12600KF",
+      "key": "12600KF",
+      "brand": "Intel",
+      "price": 1054,
+      "avgFps": 304.0,
+      "lowFps": 152.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.71,
+      "tierGpus": [
+        "RTX2070S",
+        "RX6750GRE(8G)"
+      ],
+      "display": "Intel Core i5-12600KF"
+    },
+    {
+      "id": "8400F",
+      "name": "AMD Ryzen 5 8400F",
+      "key": "8400F",
+      "brand": "AMD",
+      "price": 657,
+      "avgFps": 287.0,
+      "lowFps": 144.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.74,
+      "tierGpus": [
+        "TITANX",
+        "RX7600"
+      ],
+      "display": "AMD Ryzen 5 8400F"
+    },
+    {
+      "id": "5700X",
+      "name": "AMD Ryzen 7 5700X",
+      "key": "5700X",
+      "brand": "AMD",
+      "price": 880,
+      "avgFps": 287.0,
+      "lowFps": 144.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.04,
+      "tierGpus": [
+        "GTX1080Ti",
+        "RX6700"
+      ],
+      "display": "AMD Ryzen 7 5700X"
+    },
+    {
+      "id": "5600X",
+      "name": "AMD Ryzen 5 5600X",
+      "key": "5600X",
+      "brand": "AMD",
+      "price": 760,
+      "avgFps": 279.0,
+      "lowFps": 140.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.37,
+      "tierGpus": [
+        "RTX3060(12G)",
+        "RX6650XT",
+        "B580"
+      ],
+      "display": "AMD Ryzen 5 5600X"
+    },
+    {
+      "id": "14100F",
+      "name": "Intel Core i3-14100F",
+      "key": "14100F",
+      "brand": "Intel",
+      "price": 520,
+      "avgFps": 277.0,
+      "lowFps": 139.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.69,
+      "tierGpus": [
+        "RTX2060S",
+        "RX5700XT",
+        "B570",
+        "A770"
+      ],
+      "display": "Intel Core i3-14100F"
+    },
+    {
+      "id": "12400F",
+      "name": "Intel Core i5-12400F",
+      "key": "12400F",
+      "brand": "Intel",
+      "price": 754,
+      "avgFps": 277.0,
+      "lowFps": 139.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 1.86,
+      "tierGpus": [
+        "RTX2070",
+        "RX6600XT"
+      ],
+      "display": "Intel Core i5-12400F"
+    },
+    {
+      "id": "12490F",
+      "name": "Intel Core i5-12490F",
+      "key": "12490F",
+      "brand": "Intel",
+      "price": null,
+      "avgFps": 277.0,
+      "lowFps": 138.5,
+      "stability": 0.5,
+      "feedRatioIdeal": null,
+      "tierGpus": [],
+      "display": "Intel Core i5-12490F"
+    },
+    {
+      "id": "12100F",
+      "name": "Intel Core i3-12100F",
+      "key": "12100F",
+      "brand": "Intel",
+      "price": null,
+      "avgFps": 232.0,
+      "lowFps": 116.0,
+      "stability": 0.5,
+      "feedRatioIdeal": null,
+      "tierGpus": [],
+      "display": "Intel Core i3-12100F"
+    },
+    {
+      "id": "3700X",
+      "name": "AMD Ryzen 7 3700X",
+      "key": "3700X",
+      "brand": "AMD",
+      "price": 480,
+      "avgFps": 191.0,
+      "lowFps": 96.0,
+      "stability": 0.5,
+      "feedRatioIdeal": 2.46,
+      "tierGpus": [
+        "RTX2060",
+        "RX6600",
+        "A750",
+        "A580"
+      ],
+      "display": "AMD Ryzen 7 3700X"
+    }
+  ],
+  "gpus": [
+    {
+      "name": "RTX5080",
+      "price": 9654,
+      "capacityFps": 763.0,
+      "pairCpu": "AMD Ryzen 7 9850X3D",
+      "pairFeedRatio": 4.79,
+      "brand": "NVIDIA",
+      "id": "RTX5080",
+      "display": "NVIDIA GeForce RTX 5080"
+    },
+    {
+      "name": "RTX5090D",
+      "price": 17992,
+      "capacityFps": 734.0,
+      "pairCpu": "AMD Ryzen 9 9950X3D",
+      "pairFeedRatio": 4.18,
+      "brand": "NVIDIA",
+      "id": "RTX5090D",
+      "display": "NVIDIA GeForce RTX 5090 D"
+    },
+    {
+      "name": "RTX4090",
+      "price": 18790,
+      "capacityFps": 729.0,
+      "pairCpu": "AMD Ryzen 9 9900X3D",
+      "pairFeedRatio": 6.31,
+      "brand": "NVIDIA",
+      "id": "RTX4090",
+      "display": "NVIDIA GeForce RTX 4090"
+    },
+    {
+      "name": "RTX4080S",
+      "price": 8399,
+      "capacityFps": 652.0,
+      "pairCpu": "AMD Ryzen 7 9800X3D",
+      "pairFeedRatio": 6.33,
+      "brand": "NVIDIA",
+      "id": "RTX4080S",
+      "display": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+      "name": "RX7900XTX",
+      "price": 5899,
+      "capacityFps": 524.0,
+      "pairCpu": "AMD Ryzen 9 9950X",
+      "pairFeedRatio": 2.3,
+      "brand": "AMD",
+      "id": "RX7900XTX",
+      "display": "AMD Radeon RX 7900 XTX"
+    },
+    {
+      "name": "RTX4080",
+      "price": 6789,
+      "capacityFps": 524.0,
+      "pairCpu": "AMD Ryzen 9 9950X",
+      "pairFeedRatio": 2.3,
+      "brand": "NVIDIA",
+      "id": "RTX4080",
+      "display": "NVIDIA GeForce RTX 4080"
+    },
+    {
+      "name": "RTX5070Ti",
+      "price": 6789,
+      "capacityFps": 524.0,
+      "pairCpu": "AMD Ryzen 9 9950X",
+      "pairFeedRatio": 2.3,
+      "brand": "NVIDIA",
+      "id": "RTX5070Ti",
+      "display": "NVIDIA GeForce RTX 5070 Ti"
+    },
+    {
+      "name": "RX9070XT",
+      "price": 4799,
+      "capacityFps": 510.0,
+      "pairCpu": "AMD Ryzen 9 9900X",
+      "pairFeedRatio": 2.4,
+      "brand": "AMD",
+      "id": "RX9070XT",
+      "display": "AMD Radeon RX 9070 XT"
+    },
+    {
+      "name": "RTX3090Ti",
+      "price": 6200,
+      "capacityFps": 510.0,
+      "pairCpu": "AMD Ryzen 9 9900X",
+      "pairFeedRatio": 2.4,
+      "brand": "NVIDIA",
+      "id": "RTX3090Ti",
+      "display": "NVIDIA GeForce RTX 3090 Ti"
+    },
+    {
+      "name": "RTX4070TiS",
+      "price": 4399,
+      "capacityFps": 508.0,
+      "pairCpu": "Intel Core i9-14900KF",
+      "pairFeedRatio": 1.75,
+      "brand": "NVIDIA",
+      "id": "RTX4070TiS",
+      "display": "NVIDIA GeForce RTX 4070 Ti SUPER"
+    },
+    {
+      "name": "RX7900XT",
+      "price": 3949,
+      "capacityFps": 505.0,
+      "pairCpu": "AMD Ryzen 7 9700X",
+      "pairFeedRatio": 3.0,
+      "brand": "AMD",
+      "id": "RX7900XT",
+      "display": "AMD Radeon RX 7900 XT"
+    },
+    {
+      "name": "RTX4070Ti",
+      "price": 3949,
+      "capacityFps": 505.0,
+      "pairCpu": "AMD Ryzen 7 9700X",
+      "pairFeedRatio": 3.0,
+      "brand": "NVIDIA",
+      "id": "RTX4070Ti",
+      "display": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    {
+      "name": "RX9070",
+      "price": 4494,
+      "capacityFps": 504.0,
+      "pairCpu": "AMD Ryzen 7 7800X3D",
+      "pairFeedRatio": 2.38,
+      "brand": "AMD",
+      "id": "RX9070",
+      "display": "AMD Radeon RX 9070"
+    },
+    {
+      "name": "RTX5070",
+      "price": 4999,
+      "capacityFps": 504.0,
+      "pairCpu": "AMD Ryzen 7 7800X3D",
+      "pairFeedRatio": 2.38,
+      "brand": "NVIDIA",
+      "id": "RTX5070",
+      "display": "NVIDIA GeForce RTX 5070"
+    },
+    {
+      "name": "RTX3090",
+      "price": 4970,
+      "capacityFps": 497.0,
+      "pairCpu": "AMD Ryzen 5 9600X",
+      "pairFeedRatio": 4.22,
+      "brand": "NVIDIA",
+      "id": "RTX3090",
+      "display": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "name": "RTX3080Ti",
+      "price": 2650,
+      "capacityFps": 495.0,
+      "pairCpu": "Intel Core i9-13900KF",
+      "pairFeedRatio": 1.5,
+      "brand": "NVIDIA",
+      "id": "RTX3080Ti",
+      "display": "NVIDIA GeForce RTX 3080 Ti"
+    },
+    {
+      "name": "RTX4070S",
+      "price": 3480,
+      "capacityFps": 490.0,
+      "pairCpu": "Intel Core Ultra 9 285K",
+      "pairFeedRatio": 0.96,
+      "brand": "NVIDIA",
+      "id": "RTX4070S",
+      "display": "NVIDIA GeForce RTX 4070 SUPER"
+    },
+    {
+      "name": "RX6950XT",
+      "price": 3479,
+      "capacityFps": 489.0,
+      "pairCpu": "Intel Core i7-14700KF",
+      "pairFeedRatio": 1.84,
+      "brand": "AMD",
+      "id": "RX6950XT",
+      "display": "AMD Radeon RX 6950 XT"
+    },
+    {
+      "name": "RX7900GRE",
+      "price": 3479,
+      "capacityFps": 489.0,
+      "pairCpu": "Intel Core i7-14700KF",
+      "pairFeedRatio": 1.84,
+      "brand": "AMD",
+      "id": "RX7900GRE",
+      "display": "AMD Radeon RX 7900 GRE"
+    },
+    {
+      "name": "RX9070GRE",
+      "price": 3479,
+      "capacityFps": 489.0,
+      "pairCpu": "Intel Core i7-14700KF",
+      "pairFeedRatio": 1.84,
+      "brand": "AMD",
+      "id": "RX9070GRE",
+      "display": "AMD Radeon RX 9070 GRE"
+    },
+    {
+      "name": "RTX3080",
+      "price": 1889,
+      "capacityFps": 489.0,
+      "pairCpu": "Intel Core i7-14700KF",
+      "pairFeedRatio": 1.84,
+      "brand": "NVIDIA",
+      "id": "RTX3080",
+      "display": "NVIDIA GeForce RTX 3080"
+    },
+    {
+      "name": "RX6900XT",
+      "price": 2999,
+      "capacityFps": 482.0,
+      "pairCpu": "AMD Ryzen 5 7600X3D",
+      "pairFeedRatio": 2.23,
+      "brand": "AMD",
+      "id": "RX6900XT",
+      "display": "AMD Radeon RX 6900 XT"
+    },
+    {
+      "name": "RX7800XT",
+      "price": 2999,
+      "capacityFps": 482.0,
+      "pairCpu": "AMD Ryzen 5 7600X3D",
+      "pairFeedRatio": 2.23,
+      "brand": "AMD",
+      "id": "RX7800XT",
+      "display": "AMD Radeon RX 7800 XT"
+    },
+    {
+      "name": "RTX4070",
+      "price": 2925,
+      "capacityFps": 482.0,
+      "pairCpu": "AMD Ryzen 5 7600X3D",
+      "pairFeedRatio": 2.23,
+      "brand": "NVIDIA",
+      "id": "RTX4070",
+      "display": "NVIDIA GeForce RTX 4070"
+    },
+    {
+      "name": "RX6800XT",
+      "price": 2644,
+      "capacityFps": 449.0,
+      "pairCpu": "Intel Core i7-13700KF",
+      "pairFeedRatio": 1.94,
+      "brand": "AMD",
+      "id": "RX6800XT",
+      "display": "AMD Radeon RX 6800 XT"
+    },
+    {
+      "name": "RTX5060Ti(16G)",
+      "price": 3899,
+      "capacityFps": 424.0,
+      "pairCpu": "Intel Core i5-14600KF",
+      "pairFeedRatio": 2.65,
+      "brand": "NVIDIA",
+      "id": "RTX5060Ti(16G)",
+      "display": "NVIDIA GeForce RTX 5060 Ti 16G"
+    },
+    {
+      "name": "RX6800",
+      "price": 2749,
+      "capacityFps": 408.0,
+      "pairCpu": "AMD Ryzen 7 7700 / 7700X",
+      "pairFeedRatio": 2.0,
+      "brand": "AMD",
+      "id": "RX6800",
+      "display": "AMD Radeon RX 6800"
+    },
+    {
+      "name": "RX9060XT(16G)",
+      "price": 2749,
+      "capacityFps": 408.0,
+      "pairCpu": "AMD Ryzen 7 7700 / 7700X",
+      "pairFeedRatio": 2.0,
+      "brand": "AMD",
+      "id": "RX9060XT(16G)",
+      "display": "AMD Radeon RX 9060 XT 16G"
+    },
+    {
+      "name": "RTX3070Ti",
+      "price": 1650,
+      "capacityFps": 408.0,
+      "pairCpu": "AMD Ryzen 7 7700 / 7700X",
+      "pairFeedRatio": 2.0,
+      "brand": "NVIDIA",
+      "id": "RTX3070Ti",
+      "display": "NVIDIA GeForce RTX 3070 Ti"
+    },
+    {
+      "name": "RTX5060Ti(8G)",
+      "price": 3199,
+      "capacityFps": 401.0,
+      "pairCpu": "AMD Ryzen 5 7600X",
+      "pairFeedRatio": 2.77,
+      "brand": "NVIDIA",
+      "id": "RTX5060Ti(8G)",
+      "display": "NVIDIA GeForce RTX 5060 Ti 8G"
+    },
+    {
+      "name": "RX7700XT",
+      "price": 2399,
+      "capacityFps": 379.0,
+      "pairCpu": "AMD Ryzen 7 5800X3D",
+      "pairFeedRatio": 1.08,
+      "brand": "AMD",
+      "id": "RX7700XT",
+      "display": "AMD Radeon RX 7700 XT"
+    },
+    {
+      "name": "RTX3070",
+      "price": 1499,
+      "capacityFps": 379.0,
+      "pairCpu": "AMD Ryzen 7 5800X3D",
+      "pairFeedRatio": 1.08,
+      "brand": "NVIDIA",
+      "id": "RTX3070",
+      "display": "NVIDIA GeForce RTX 3070"
+    },
+    {
+      "name": "RTX4060Ti",
+      "price": 2549,
+      "capacityFps": 377.0,
+      "pairCpu": "AMD Ryzen 5 5600X3D",
+      "pairFeedRatio": 1.59,
+      "brand": "NVIDIA",
+      "id": "RTX4060Ti",
+      "display": "NVIDIA GeForce RTX 4060 Ti"
+    },
+    {
+      "name": "RTX5060",
+      "price": 2549,
+      "capacityFps": 377.0,
+      "pairCpu": "AMD Ryzen 5 5600X3D",
+      "pairFeedRatio": 1.59,
+      "brand": "NVIDIA",
+      "id": "RTX5060",
+      "display": "NVIDIA GeForce RTX 5060"
+    },
+    {
+      "name": "RX9060XT(8G)",
+      "price": 2176,
+      "capacityFps": 369.0,
+      "pairCpu": "Intel Core i5-13600KF",
+      "pairFeedRatio": 1.72,
+      "brand": "AMD",
+      "id": "RX9060XT(8G)",
+      "display": "AMD Radeon RX 9060 XT 8G"
+    },
+    {
+      "name": "RTX2080Ti",
+      "price": 1979,
+      "capacityFps": 369.0,
+      "pairCpu": "Intel Core i5-13600KF",
+      "pairFeedRatio": 1.72,
+      "brand": "NVIDIA",
+      "id": "RTX2080Ti",
+      "display": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    {
+      "name": "RTX3060Ti",
+      "price": 1496,
+      "capacityFps": 347.0,
+      "pairCpu": "AMD Ryzen 5 7400F",
+      "pairFeedRatio": 2.63,
+      "brand": "NVIDIA",
+      "id": "RTX3060Ti",
+      "display": "NVIDIA GeForce RTX 3060 Ti"
+    },
+    {
+      "name": "RX6750GRE(12G)",
+      "price": 1450,
+      "capacityFps": 345.0,
+      "pairCpu": "Intel Core i7-12700KF",
+      "pairFeedRatio": 1.26,
+      "brand": "AMD",
+      "id": "RX6750GRE(12G)",
+      "display": "AMD Radeon RX 6750 GRE 12G"
+    },
+    {
+      "name": "RX6750XT",
+      "price": 1500,
+      "capacityFps": 345.0,
+      "pairCpu": "Intel Core i5-14400F",
+      "pairFeedRatio": 2.04,
+      "brand": "AMD",
+      "id": "RX6750XT",
+      "display": "AMD Radeon RX 6750 XT"
+    },
+    {
+      "name": "RTX2080",
+      "price": 1170,
+      "capacityFps": 345.0,
+      "pairCpu": "Intel Core i7-12700KF",
+      "pairFeedRatio": 1.26,
+      "brand": "NVIDIA",
+      "id": "RTX2080",
+      "display": "NVIDIA GeForce RTX 2080"
+    },
+    {
+      "name": "RTX2080S",
+      "price": 1297,
+      "capacityFps": 345.0,
+      "pairCpu": "Intel Core i5-14400F",
+      "pairFeedRatio": 2.04,
+      "brand": "NVIDIA",
+      "id": "RTX2080S",
+      "display": "NVIDIA GeForce RTX 2080 SUPER"
+    },
+    {
+      "name": "RTX4060",
+      "price": 1894,
+      "capacityFps": 345.0,
+      "pairCpu": "Intel Core i7-12700KF",
+      "pairFeedRatio": 1.26,
+      "brand": "NVIDIA",
+      "id": "RTX4060",
+      "display": "NVIDIA GeForce RTX 4060"
+    },
+    {
+      "name": "RX6700XT",
+      "price": 1200,
+      "capacityFps": 342.0,
+      "pairCpu": "AMD Ryzen 7 5700X3D",
+      "pairFeedRatio": 1.13,
+      "brand": "AMD",
+      "id": "RX6700XT",
+      "display": "AMD Radeon RX 6700 XT"
+    },
+    {
+      "name": "TITANXp",
+      "price": 800,
+      "capacityFps": 342.0,
+      "pairCpu": "AMD Ryzen 7 5700X3D",
+      "pairFeedRatio": 1.13,
+      "brand": "NVIDIA",
+      "id": "TITANXp",
+      "display": "NVIDIA TITAN Xp"
+    },
+    {
+      "name": "RX7650GRE",
+      "price": 1300,
+      "capacityFps": 311.0,
+      "pairCpu": "Intel Core i5-13400F",
+      "pairFeedRatio": 2.23,
+      "brand": "AMD",
+      "id": "RX7650GRE",
+      "display": "AMD Radeon RX 7650 GRE"
+    },
+    {
+      "name": "RTX5050",
+      "price": 1973,
+      "capacityFps": 311.0,
+      "pairCpu": "Intel Core i5-13400F",
+      "pairFeedRatio": 2.23,
+      "brand": "NVIDIA",
+      "id": "RTX5050",
+      "display": "NVIDIA GeForce RTX 5050"
+    },
+    {
+      "name": "RX6750GRE(8G)",
+      "price": 1350,
+      "capacityFps": 304.0,
+      "pairCpu": "Intel Core i5-12600KF",
+      "pairFeedRatio": 1.71,
+      "brand": "AMD",
+      "id": "RX6750GRE(8G)",
+      "display": "AMD Radeon RX 6750 GRE 8G"
+    },
+    {
+      "name": "RTX2070S",
+      "price": 1159,
+      "capacityFps": 304.0,
+      "pairCpu": "Intel Core i5-12600KF",
+      "pairFeedRatio": 1.71,
+      "brand": "NVIDIA",
+      "id": "RTX2070S",
+      "display": "NVIDIA GeForce RTX 2070 SUPER"
+    },
+    {
+      "name": "RX6700",
+      "price": 1100,
+      "capacityFps": 287.0,
+      "pairCpu": "AMD Ryzen 7 5700X",
+      "pairFeedRatio": 2.04,
+      "brand": "AMD",
+      "id": "RX6700",
+      "display": "AMD Radeon RX 6700"
+    },
+    {
+      "name": "RX7600",
+      "price": 1170,
+      "capacityFps": 287.0,
+      "pairCpu": "AMD Ryzen 5 8400F",
+      "pairFeedRatio": 2.74,
+      "brand": "AMD",
+      "id": "RX7600",
+      "display": "AMD Radeon RX 7600"
+    },
+    {
+      "name": "GTX1080Ti",
+      "price": 850,
+      "capacityFps": 287.0,
+      "pairCpu": "AMD Ryzen 7 5700X",
+      "pairFeedRatio": 2.04,
+      "brand": "NVIDIA",
+      "id": "GTX1080Ti",
+      "display": "NVIDIA GeForce GTX 1080 Ti"
+    },
+    {
+      "name": "TITANX",
+      "price": 700,
+      "capacityFps": 287.0,
+      "pairCpu": "AMD Ryzen 5 8400F",
+      "pairFeedRatio": 2.74,
+      "brand": "NVIDIA",
+      "id": "TITANX",
+      "display": "NVIDIA TITAN X"
+    },
+    {
+      "name": "RX6650XT",
+      "price": 1090,
+      "capacityFps": 279.0,
+      "pairCpu": "AMD Ryzen 5 5600X",
+      "pairFeedRatio": 2.37,
+      "brand": "AMD",
+      "id": "RX6650XT",
+      "display": "AMD Radeon RX 6650 XT"
+    },
+    {
+      "name": "B580",
+      "price": 1799,
+      "capacityFps": 279.0,
+      "pairCpu": "AMD Ryzen 5 5600X",
+      "pairFeedRatio": 2.37,
+      "brand": "Intel",
+      "id": "B580",
+      "display": "Intel Arc B580"
+    },
+    {
+      "name": "RTX3060(12G)",
+      "price": 1550,
+      "capacityFps": 279.0,
+      "pairCpu": "AMD Ryzen 5 5600X",
+      "pairFeedRatio": 2.37,
+      "brand": "NVIDIA",
+      "id": "RTX3060(12G)",
+      "display": "NVIDIA GeForce RTX 3060 12G"
+    },
+    {
+      "name": "RX5700XT",
+      "price": 690,
+      "capacityFps": 277.0,
+      "pairCpu": "Intel Core i3-14100F",
+      "pairFeedRatio": 2.69,
+      "brand": "AMD",
+      "id": "RX5700XT",
+      "display": "AMD Radeon RX 5700 XT"
+    },
+    {
+      "name": "RX6600XT",
+      "price": 880,
+      "capacityFps": 277.0,
+      "pairCpu": "Intel Core i5-12400F",
+      "pairFeedRatio": 1.86,
+      "brand": "AMD",
+      "id": "RX6600XT",
+      "display": "AMD Radeon RX 6600 XT"
+    },
+    {
+      "name": "A770",
+      "price": 1399,
+      "capacityFps": 277.0,
+      "pairCpu": "Intel Core i3-14100F",
+      "pairFeedRatio": 2.69,
+      "brand": "Intel",
+      "id": "A770",
+      "display": "Intel Arc A770"
+    },
+    {
+      "name": "B570",
+      "price": 1399,
+      "capacityFps": 277.0,
+      "pairCpu": "Intel Core i3-14100F",
+      "pairFeedRatio": 2.69,
+      "brand": "Intel",
+      "id": "B570",
+      "display": "Intel Arc B570"
+    },
+    {
+      "name": "RTX2060S",
+      "price": 930,
+      "capacityFps": 277.0,
+      "pairCpu": "Intel Core i3-14100F",
+      "pairFeedRatio": 2.69,
+      "brand": "NVIDIA",
+      "id": "RTX2060S",
+      "display": "NVIDIA GeForce RTX 2060 SUPER"
+    },
+    {
+      "name": "RTX2070",
+      "price": 1030,
+      "capacityFps": 277.0,
+      "pairCpu": "Intel Core i5-12400F",
+      "pairFeedRatio": 1.86,
+      "brand": "NVIDIA",
+      "id": "RTX2070",
+      "display": "NVIDIA GeForce RTX 2070"
+    },
+    {
+      "name": "RX6600",
+      "price": 830,
+      "capacityFps": 191.0,
+      "pairCpu": "AMD Ryzen 7 3700X",
+      "pairFeedRatio": 2.46,
+      "brand": "AMD",
+      "id": "RX6600",
+      "display": "AMD Radeon RX 6600"
+    },
+    {
+      "name": "A580",
+      "price": 1179,
+      "capacityFps": 191.0,
+      "pairCpu": "AMD Ryzen 7 3700X",
+      "pairFeedRatio": 2.46,
+      "brand": "Intel",
+      "id": "A580",
+      "display": "Intel Arc A580"
+    },
+    {
+      "name": "A750",
+      "price": 1179,
+      "capacityFps": 191.0,
+      "pairCpu": "AMD Ryzen 7 3700X",
+      "pairFeedRatio": 2.46,
+      "brand": "Intel",
+      "id": "A750",
+      "display": "Intel Arc A750"
+    },
+    {
+      "name": "RTX2060",
+      "price": 800,
+      "capacityFps": 191.0,
+      "pairCpu": "AMD Ryzen 7 3700X",
+      "pairFeedRatio": 2.46,
+      "brand": "NVIDIA",
+      "id": "RTX2060",
+      "display": "NVIDIA GeForce RTX 2060"
+    }
+  ],
+  "games": [
+    {
+      "id": "CS2",
+      "name": "CS2",
+      "coef": 1.0,
+      "strategy": "均衡"
+    },
+    {
+      "id": "PUBG",
+      "name": "PUBG",
+      "coef": 0.85,
+      "strategy": "均衡"
+    },
+    {
+      "id": "LOL",
+      "name": "LOL",
+      "coef": 0.95,
+      "strategy": "均衡"
+    },
+    {
+      "id": "瓦洛兰特",
+      "name": "瓦洛兰特",
+      "coef": 1.5,
+      "strategy": "高U低显"
+    },
+    {
+      "id": "三角洲/永劫",
+      "name": "三角洲/永劫",
+      "coef": 0.6,
+      "strategy": "均衡"
+    },
+    {
+      "id": "战地风云",
+      "name": "战地风云",
+      "coef": 0.4,
+      "strategy": "均衡"
+    },
+    {
+      "id": "DOTA2",
+      "name": "DOTA2",
+      "coef": 0.55,
+      "strategy": "均衡"
+    }
+  ]
+}
