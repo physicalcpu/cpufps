@@ -38,7 +38,7 @@
           <select id="cpuSelect" aria-labelledby="cpuFieldLabel"></select>
           <label class="price-field">
             <span class="price-prefix">¥</span>
-            <input type="number" id="cpuPrice" min="0" step="1" inputmode="numeric" placeholder="中允价" aria-label="CPU 价格" />
+            <input type="number" id="cpuPrice" min="0" step="any" inputmode="decimal" placeholder="中允价" aria-label="CPU 价格" />
           </label>
         </div>
         <div class="field field-hw field-gpu">
@@ -55,7 +55,7 @@
           <select id="gpuSelect" aria-labelledby="gpuFieldLabel"></select>
           <label class="price-field">
             <span class="price-prefix">¥</span>
-            <input type="number" id="gpuPrice" min="0" step="1" inputmode="numeric" placeholder="中允价" aria-label="GPU 价格" />
+            <input type="number" id="gpuPrice" min="0" step="any" inputmode="decimal" placeholder="中允价" aria-label="GPU 价格" />
           </label>
         </div>
       </div>
@@ -127,7 +127,7 @@
     <section class="games panel" id="gamesSection" hidden>
       <div class="section-head">
         <h2>各游戏预估帧数</h2>
-        <p class="muted">CS2 极限帧 × 游戏系数；取 CPU/GPU 较小值</p>
+        <p class="muted">按游戏分别估算 CPU 与 GPU 上限，取两者较低值。GPU 上限依据搭配档位估算。</p>
       </div>
       <div class="game-table-wrap">
         <table class="game-table">

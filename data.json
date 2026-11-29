@@ -87,7 +87,15 @@
       "tierGpus": [
         "RTX5090D"
       ],
-      "display": "AMD Ryzen 9 9950X3D"
+      "display": "AMD Ryzen 9 9950X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9900X3D",
@@ -102,7 +110,15 @@
       "tierGpus": [
         "RTX4090"
       ],
-      "display": "AMD Ryzen 9 9900X3D"
+      "display": "AMD Ryzen 9 9900X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9800X3D",
@@ -117,7 +133,15 @@
       "tierGpus": [
         "RTX4080S"
       ],
-      "display": "AMD Ryzen 7 9800X3D"
+      "display": "AMD Ryzen 7 9800X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9600X3D",
@@ -130,7 +154,15 @@
       "stability": 0.6,
       "feedRatioIdeal": null,
       "tierGpus": [],
-      "display": "AMD Ryzen 5 9600X3D"
+      "display": "AMD Ryzen 5 9600X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9950X",
@@ -147,7 +179,15 @@
         "RTX4080",
         "RX7900XTX"
       ],
-      "display": "AMD Ryzen 9 9950X"
+      "display": "AMD Ryzen 9 9950X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9900X",
@@ -163,7 +203,15 @@
         "RTX3090Ti",
         "RX9070XT"
       ],
-      "display": "AMD Ryzen 9 9900X"
+      "display": "AMD Ryzen 9 9900X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "14900KF",
@@ -178,7 +226,15 @@
       "tierGpus": [
         "RTX4070TiS"
       ],
-      "display": "Intel Core i9-14900KF"
+      "display": "Intel Core i9-14900KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9700X",
@@ -194,7 +250,15 @@
         "RTX4070Ti",
         "RX7900XT"
       ],
-      "display": "AMD Ryzen 7 9700X"
+      "display": "AMD Ryzen 7 9700X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "7800X3D",
@@ -210,7 +274,15 @@
         "RTX5070",
         "RX9070"
       ],
-      "display": "AMD Ryzen 7 7800X3D"
+      "display": "AMD Ryzen 7 7800X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9600X",
@@ -225,7 +297,15 @@
       "tierGpus": [
         "RTX3090"
       ],
-      "display": "AMD Ryzen 5 9600X"
+      "display": "AMD Ryzen 5 9600X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "13900KF",
@@ -240,7 +320,15 @@
       "tierGpus": [
         "RTX3080Ti"
       ],
-      "display": "Intel Core i9-13900KF"
+      "display": "Intel Core i9-13900KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "285K",
@@ -255,7 +343,15 @@
       "tierGpus": [
         "RTX4070S"
       ],
-      "display": "Intel Core Ultra 9 285K"
+      "display": "Intel Core Ultra 9 285K",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "14700KF",
@@ -273,7 +369,15 @@
         "RX6950XT",
         "RX7900GRE"
       ],
-      "display": "Intel Core i7-14700KF"
+      "display": "Intel Core i7-14700KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "7600X3D",
@@ -290,7 +394,15 @@
         "RX6900XT",
         "RX7800XT"
       ],
-      "display": "AMD Ryzen 5 7600X3D"
+      "display": "AMD Ryzen 5 7600X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "9500F",
@@ -316,7 +428,15 @@
       "stability": 0.5,
       "feedRatioIdeal": 2.15,
       "tierGpus": [],
-      "display": "Intel Core Ultra 7 265K / 265KF"
+      "display": "Intel Core Ultra 7 265K / 265KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "13700KF",
@@ -331,7 +451,15 @@
       "tierGpus": [
         "RX6800XT"
       ],
-      "display": "Intel Core i7-13700KF"
+      "display": "Intel Core i7-13700KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "14600KF",
@@ -346,7 +474,15 @@
       "tierGpus": [
         "RTX5060Ti(16G)"
       ],
-      "display": "Intel Core i5-14600KF"
+      "display": "Intel Core i5-14600KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "7700/X",
@@ -363,7 +499,15 @@
         "RX9060XT(16G)",
         "RX6800"
       ],
-      "display": "AMD Ryzen 7 7700 / 7700X"
+      "display": "AMD Ryzen 7 7700 / 7700X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "7600X",
@@ -378,7 +522,15 @@
       "tierGpus": [
         "RTX5060Ti(8G)"
       ],
-      "display": "AMD Ryzen 5 7600X"
+      "display": "AMD Ryzen 5 7600X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "5800X3D",
@@ -394,7 +546,15 @@
         "RTX3070",
         "RX7700XT"
       ],
-      "display": "AMD Ryzen 7 5800X3D"
+      "display": "AMD Ryzen 7 5800X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "5600X3D",
@@ -410,7 +570,15 @@
         "RTX5060",
         "RTX4060Ti"
       ],
-      "display": "AMD Ryzen 5 5600X3D"
+      "display": "AMD Ryzen 5 5600X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "13600KF",
@@ -426,7 +594,15 @@
         "RTX2080Ti",
         "RX9060XT(8G)"
       ],
-      "display": "Intel Core i5-13600KF"
+      "display": "Intel Core i5-13600KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "7500F",
@@ -439,7 +615,15 @@
       "stability": 0.5,
       "feedRatioIdeal": 2.47,
       "tierGpus": [],
-      "display": "AMD Ryzen 5 7500F"
+      "display": "AMD Ryzen 5 7500F",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "7400F",
@@ -454,7 +638,15 @@
       "tierGpus": [
         "RTX3060Ti"
       ],
-      "display": "AMD Ryzen 5 7400F"
+      "display": "AMD Ryzen 5 7400F",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "14400F",
@@ -470,7 +662,15 @@
         "RTX2080S",
         "RX6750XT"
       ],
-      "display": "Intel Core i5-14400F"
+      "display": "Intel Core i5-14400F",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "12700KF",
@@ -487,7 +687,15 @@
         "RTX2080",
         "RX6750GRE(12G)"
       ],
-      "display": "Intel Core i7-12700KF"
+      "display": "Intel Core i7-12700KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "5700X3D",
@@ -503,7 +711,15 @@
         "TITANXp",
         "RX6700XT"
       ],
-      "display": "AMD Ryzen 7 5700X3D"
+      "display": "AMD Ryzen 7 5700X3D",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "13400F",
@@ -519,7 +735,15 @@
         "RTX5050",
         "RX7650GRE"
       ],
-      "display": "Intel Core i5-13400F"
+      "display": "Intel Core i5-13400F",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "12600KF",
@@ -535,7 +759,15 @@
         "RTX2070S",
         "RX6750GRE(8G)"
       ],
-      "display": "Intel Core i5-12600KF"
+      "display": "Intel Core i5-12600KF",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "8400F",
@@ -551,7 +783,15 @@
         "TITANX",
         "RX7600"
       ],
-      "display": "AMD Ryzen 5 8400F"
+      "display": "AMD Ryzen 5 8400F",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "5700X",
@@ -567,7 +807,15 @@
         "GTX1080Ti",
         "RX6700"
       ],
-      "display": "AMD Ryzen 7 5700X"
+      "display": "AMD Ryzen 7 5700X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "5600X",
@@ -631,7 +879,15 @@
       "stability": 0.5,
       "feedRatioIdeal": null,
       "tierGpus": [],
-      "display": "Intel Core i5-12490F"
+      "display": "Intel Core i5-12490F",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "12100F",
@@ -644,7 +900,15 @@
       "stability": 0.5,
       "feedRatioIdeal": null,
       "tierGpus": [],
-      "display": "Intel Core i3-12100F"
+      "display": "Intel Core i3-12100F",
+      "gameRatios": {
+        "PUBG": 0.9,
+        "瓦洛兰特": 1.5,
+        "三角洲/永劫": 0.585,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     },
     {
       "id": "3700X",
@@ -662,20 +926,18 @@
         "A750",
         "A580"
       ],
-      "display": "AMD Ryzen 7 3700X"
+      "display": "AMD Ryzen 7 3700X",
+      "gameRatios": {
+        "PUBG": 0.85,
+        "瓦洛兰特": 1.6,
+        "三角洲/永劫": 0.625,
+        "战地风云": 0.4,
+        "LOL": 0.95,
+        "DOTA2": 0.55
+      }
     }
   ],
   "gpus": [
-    {
-      "name": "RTX5080",
-      "price": 9654,
-      "capacityFps": 763.0,
-      "pairCpu": "AMD Ryzen 7 9850X3D",
-      "pairFeedRatio": 4.79,
-      "brand": "NVIDIA",
-      "id": "RTX5080",
-      "display": "NVIDIA GeForce RTX 5080"
-    },
     {
       "name": "RTX5090D",
       "price": 17992,
@@ -705,6 +967,16 @@
       "brand": "NVIDIA",
       "id": "RTX4080S",
       "display": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+      "name": "RTX5080",
+      "price": 9654,
+      "capacityFps": 652.0,
+      "pairCpu": "AMD Ryzen 7 9850X3D",
+      "pairFeedRatio": 4.79,
+      "brand": "NVIDIA",
+      "id": "RTX5080",
+      "display": "NVIDIA GeForce RTX 5080"
     },
     {
       "name": "RX7900XTX",

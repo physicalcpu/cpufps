@@ -10,6 +10,7 @@ from openpyxl import load_workbook
 
 SRC_DIR = Path.home() / "Downloads/CPU显卡天梯图/Images, videos, and files in chat history"
 FEED = SRC_DIR / "CPU游戏性能天梯图 - low帧 - 喂卡比 0127.xlsx"
+EARLIER_LADDER = SRC_DIR / "CPU游戏性能天梯图 - low帧.xlsx"
 LADDER = SRC_DIR / "CPU显卡搭配天梯图极限帧数简化 - 天梯图.xlsx"
 OUT = Path(__file__).with_name("data.json")
 
@@ -290,6 +291,19 @@ def main():
         elif prev and cpu["price"] is not None:
             cpus_by_key[key] = cpu
 
+    # Preserve the previous 5080 pairing tier. The newer table pairs it
+    # with a faster CPU, which does not increase the GPU's estimated ceiling.
+    earlier = load_workbook(EARLIER_LADDER, data_only=True)
+    older_tier = next(
+        row[10] for row in earlier.active.iter_rows(min_row=7, values_only=True)
+        if "RTX5080" in split_gpu_names(row[13])
+        and isinstance(row[10], (int, float))
+    )
+    earlier.close()
+    for gpu in gpu_entries:
+        if gpu["name"] == "RTX5080":
+            gpu["capacityFps"] = round(float(older_tier), 1)
+
     wb2 = load_workbook(LADDER, data_only=True)
     ws2 = wb2["new"]
     for r in range(7, 28):
@@ -355,6 +369,28 @@ def main():
                 "strategy": ws.cell(46, c).value,
             }
         )
+
+    # Match the older per-game CPU ladder to current CS2 baseline by ratio.
+    game_columns = {
+        "PUBG": (9,), "瓦洛兰特": (11,), "三角洲/永劫": (13, 17),
+        "战地风云": (15,), "LOL": (19,), "DOTA2": (21,),
+    }
+    for r in range(7, 28):
+        for col, offset in [(5, 0), (6, 1)]:
+            raw = ws2.cell(r, col).value
+            base = ws2.cell(r, 7 + offset).value
+            if not raw or not isinstance(base, (int, float)) or base <= 0:
+                continue
+            cpu = cpus_by_key.get(norm_cpu(raw)[1])
+            if cpu is None:
+                continue
+            ratios = {}
+            for game_id, columns in game_columns.items():
+                values = [ws2.cell(r, c + offset).value for c in columns]
+                if all(isinstance(value, (int, float)) and value > 0 for value in values):
+                    ratios[game_id] = round(sum(values) / len(values) / base, 4)
+            cpu["gameRatios"] = ratios
+    wb2.close()
 
     data = {
         "meta": {

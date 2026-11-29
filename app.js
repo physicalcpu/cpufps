@@ -171,13 +171,7 @@
   function analyze(cpu, gpu) {
     const scales = currentScales();
     const game = selectedGame();
-    const coef = game.coef || 1;
-
-    // Base (CS2) capacity, then scale by selected game coefficient.
-    const cpuLimitBase = cpu.avgFps * scales.cpuMult;
-    const gpuCapBase = gpu.capacityFps * scales.gpuMult;
-    const cpuLimit = cpuLimitBase * coef;
-    const gpuCap = gpuCapBase * coef;
+    const { cpuLimit, gpuCap } = frameLimits(cpu, gpu, scales, game);
     const actualAvg = Math.min(cpuLimit, gpuCap);
     const actualLow = actualAvg * (cpu.stability || 0.5);
     const delta = cpuLimit - gpuCap;
@@ -217,20 +211,20 @@
     }
 
     const games = state.data.games.map((g) => {
-      const avg = Math.min(cpuLimitBase, gpuCapBase) * g.coef;
+      const limits = frameLimits(cpu, gpu, scales, g);
+      const avg = Math.min(limits.cpuLimit, limits.gpuCap);
       const low = avg * (cpu.stability || 0.5);
       return { ...g, avg, low };
     });
 
     let feedFormula = "= 显卡价 ÷ CPU价";
     if (prices.cpu && prices.gpu) {
-      feedFormula = `= ${Math.round(prices.gpu).toLocaleString("zh-CN")} ÷ ${Math.round(prices.cpu).toLocaleString("zh-CN")}`;
+      feedFormula = `= ${String(prices.gpu)} ÷ ${String(prices.cpu)}`;
     }
 
     return {
       scales,
       game,
-      coef,
       cpuLimit,
       gpuCap,
       actualAvg,
@@ -243,12 +237,22 @@
       feedFormula,
       feedHint,
       games,
-      baseAvg: Math.min(cpuLimitBase, gpuCapBase),
     };
   }
 
-  function scaledFps(cpuAvg, gpuCap, scales, coef = 1) {
-    return Math.min(cpuAvg * scales.cpuMult, gpuCap * scales.gpuMult) * coef;
+  function frameLimits(cpu, gpu, scales, game) {
+    return {
+      cpuLimit: cpu.avgFps * scales.cpuMult * (cpu.gameRatios?.[game.id] ?? game.coef),
+      gpuCap: gpu.capacityFps * scales.gpuMult * game.coef,
+    };
+  }
+
+  function upgradeImpact(cpu, gpu, analysis) {
+    const { cpuLimit, gpuCap } = frameLimits(cpu, gpu, analysis.scales, analysis.game);
+    return {
+      gain: Math.min(cpuLimit, gpuCap) - analysis.actualAvg,
+      fit: Math.abs(cpuLimit - gpuCap),
+    };
   }
 
   function suggestUpgrades(cpu, gpu, analysis) {
@@ -257,17 +261,11 @@
     const scales = analysis.scales;
     const cards = [];
 
-    const coef = analysis.coef || 1;
     const gameName = analysis.game?.name || "CS2";
 
     if (analysis.bottleneck === "cpu" || analysis.bottleneck === "balanced") {
       const candidates = cpus
-        .filter((c) => c.avgFps > cpu.avgFps + 15)
-        .map((c) => ({
-          c,
-          gain: scaledFps(c.avgFps, gpu.capacityFps, scales, coef) - analysis.actualAvg,
-          fit: Math.abs(c.avgFps * scales.cpuMult - gpu.capacityFps * scales.gpuMult),
-        }))
+        .map((c) => ({ c, ...upgradeImpact(c, gpu, analysis) }))
         .filter((x) => x.gain >= 10)
         .sort((a, b) => a.fit - b.fit || b.gain - a.gain);
 
@@ -285,12 +283,7 @@
 
     if (analysis.bottleneck === "gpu" || analysis.bottleneck === "balanced") {
       const candidates = gpus
-        .filter((g) => g.capacityFps > gpu.capacityFps + 15)
-        .map((g) => ({
-          g,
-          gain: scaledFps(cpu.avgFps, g.capacityFps, scales, coef) - analysis.actualAvg,
-          fit: Math.abs(g.capacityFps * scales.gpuMult - cpu.avgFps * scales.cpuMult),
-        }))
+        .map((g) => ({ g, ...upgradeImpact(cpu, g, analysis) }))
         .filter((x) => x.gain >= 10)
         .sort((a, b) => a.fit - b.fit || b.gain - a.gain);
 
@@ -390,7 +383,7 @@
           <td><span class="${tagClass}">${g.strategy}</span></td>
           <td>${fps(g.avg)}</td>
           <td>${fps(g.low)}</td>
-          <td><div class="bar" title="系数 ${g.coef}"><span style="width:${pct}%"></span></div></td>
+          <td><div class="bar" title="相对预估平均帧"><span style="width:${pct}%"></span></div></td>
         </tr>`;
       })
       .join("");
@@ -432,10 +425,17 @@
     container.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-brand]");
       if (!btn) return;
+      const cpuBefore = els.cpuSelect.value;
+      const gpuBefore = els.gpuSelect.value;
       state[key] = btn.dataset.brand;
       container.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
       fillSelects();
-      syncPricesFromModels();
+      if (els.cpuSelect.value !== cpuBefore) {
+        setPriceInput(els.cpuPrice, selectedCpu()?.price ?? null);
+      }
+      if (els.gpuSelect.value !== gpuBefore) {
+        setPriceInput(els.gpuPrice, selectedGpu()?.price ?? null);
+      }
       render();
     });
   }
